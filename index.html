@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- Tag de verificação Google (nova) -->
+  <!-- Tag de verificação Google Search Console -->
   <meta name="google-site-verification" content="8d7R4Uau2R36zbsg8uVVsRymo4RJ7HATiyiZksYm_Qg" />
   
   <title>INEP • ENEM 2026</title>
@@ -117,8 +117,149 @@
 </head>
 <body>
 
-  <!-- O resto do seu site (conteúdo) permanece igual -->
-  <!-- ... copie o body completo que você já tem e cole aqui ... -->
+  <div class="topbar">
+    <div><strong>GOV.BR</strong></div>
+    <div style="font-size: 18px; font-weight: bold;">INEP • ENEM 2026</div>
+    <div>ACESSO À INFORMAÇÃO • PARTICIPE • SERVIÇOS • LEGISLAÇÃO</div>
+  </div>
 
+  <div class="main">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="profile">
+        <img src="https://i.ibb.co.com/4W8Y7zK/mulher-perfil-enem.jpg" class="avatar" alt="Perfil">
+        <strong id="nome-perfil">Visitante</strong><br>
+        <small id="status-perfil">Perfil</small>
+      </div>
+
+      <div onclick="showSection('inscricao')" class="menu-item active" id="menu-inscricao">📋 Inscrição</div>
+      <div onclick="showSection('resultado')" class="menu-item" id="menu-resultado">📊 Resultado</div>
+      <div onclick="showSection('local')" class="menu-item" id="menu-local">📍 Local de Prova</div>
+      <div onclick="showSection('cartao')" class="menu-item" id="menu-cartao">🪪 Cartão de Confirmação</div>
+    </div>
+
+    <!-- Conteúdo -->
+    <div class="content">
+      <!-- Tela Inicial -->
+      <div id="tela-inicial">
+        <div class="nanda-card">
+          <h1 style="color:#003087;">Olá! Eu sou a Nanda! 👩🏻‍🎓</h1>
+          <p style="font-size: 1.3em; margin: 20px 0;">Fico feliz em te ver aqui na Página do Participante do Enem.</p>
+
+          <div style="margin: 35px 0;">
+            <button class="btn-gov" onclick="fazerLogin()">Entrar com gov.br</button>
+            <button class="btn-nova" onclick="novaInscricao()">Nova Inscrição</button>
+          </div>
+
+          <div class="countdown" id="countdown"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dashboard" style="display: none;">
+        
+        <div id="section-inscricao">
+          <h1>Inscrição - Nanda</h1>
+          <div class="message gray">
+            <strong>Sua Inscrição foi recebida com sucesso!</strong><br><br>
+            Você pode editar seus dados até o dia <strong>05/06/2026</strong>.<br><br>
+            <button onclick="alert('Editor aberto')">EDITAR INSCRIÇÃO ✏️</button>
+          </div>
+          <div class="message yellow">
+            <strong>Verifiquei que você não fez Pedido de Isenção neste ano.</strong><br><br>
+            Será necessário que você pague uma taxa de <strong>R$ 85,00</strong>.<br><br>
+            <strong>Chave PIX:</strong><br>
+            <div class="pix">32873363-a150-484a-98a3-f6351a73a1e9</div>
+          </div>
+        </div>
+
+        <div id="section-resultado" style="display: none;">
+          <h1>Resultado</h1>
+          <div class="message gray">
+            <strong>ENEM 2025</strong> — Nota Final: <strong>820</strong> | Redação: <strong>920</strong><br><br>
+            <strong>ENEM 2024</strong> — Nota Final: <strong>745</strong>
+          </div>
+        </div>
+
+        <div id="section-local" style="display: none;">
+          <h1>Local de Prova</h1>
+          <div class="message gray">
+            <strong>Escola Estadual Professor João da Silva</strong><br><br>
+            Rua das Flores, 123 - Centro<br>
+            São Paulo - SP<br><br>
+            <strong>Data:</strong> 12 e 13 de Novembro de 2026<br>
+            <strong>Horário:</strong> 13h00
+          </div>
+        </div>
+
+        <div id="section-cartao" style="display: none;">
+          <h1>Cartão de Confirmação</h1>
+          <div class="cartao-confirmacao">
+            <h2 style="text-align:center; color:#003087;">ENEM 2026</h2>
+            <p><strong>Nome:</strong> <span id="cartao-nome">Visitante</span></p>
+            <p><strong>CPF:</strong> <span id="cartao-cpf"></span></p>
+            <p><strong>Nº de Inscrição:</strong> 2026BR123456789</p>
+            <p><strong>Data da Prova:</strong> 12 e 13/11/2026</p>
+            <p><strong>Horário:</strong> 13h00</p>
+            <p><strong>Local:</strong> Escola Estadual Professor João da Silva<br>Rua das Flores, 123 - Centro - São Paulo/SP</p>
+            <div style="text-align:center; margin-top:30px;">
+              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Cartão</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 40px; font-size: 1.2em;">
+          <strong id="cpf-perfil"></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function startCountdown() {
+      const endDate = new Date("2026-06-05T23:59:59").getTime();
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = endDate - now;
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById("countdown").innerHTML = `
+          <div class="time-box"><strong>${days}</strong><br><small>DIAS</small></div>
+          <div class="time-box"><strong>${hours}</strong><br><small>HORAS</small></div>
+          <div class="time-box"><strong>${minutes}</strong><br><small>MIN</small></div>
+        `;
+      }, 1000);
+    }
+
+    function fazerLogin() { loginOuInscricao(); }
+    function novaInscricao() { loginOuInscricao(); }
+
+    function loginOuInscricao() {
+      const nome = prompt("Digite seu Nome Completo:", "Gustavo Esteves De Andrade");
+      const cpf = prompt("Digite seu CPF:", "528.492.348-00");
+      if (nome && cpf) {
+        document.getElementById('nome-perfil').textContent = nome;
+        document.getElementById('cpf-perfil').textContent = cpf;
+        document.getElementById('cartao-nome').textContent = nome;
+        document.getElementById('cartao-cpf').textContent = cpf;
+
+        document.getElementById('tela-inicial').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        showSection('inscricao');
+      }
+    }
+
+    function showSection(section) {
+      document.querySelectorAll('#dashboard > div').forEach(div => div.style.display = 'none');
+      document.getElementById('section-' + section).style.display = 'block';
+
+      document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+      document.getElementById('menu-' + section).classList.add('active');
+    }
+
+    startCountdown();
+  </script>
 </body>
 </html>
