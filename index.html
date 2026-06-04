@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tag de verificação Google Search Console -->
+  <meta name="google-site-verification" content="zsdAMWa95PgfS33EDBCqmoV9CzDR1-Q0p9qQAdsRTes" />
+  
   <title>INEP • ENEM 2026</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
@@ -120,6 +123,7 @@
   </div>
 
   <div class="main">
+    <!-- Sidebar -->
     <div class="sidebar">
       <div class="profile">
         <img src="https://i.ibb.co.com/4W8Y7zK/mulher-perfil-enem.jpg" class="avatar" alt="Perfil">
@@ -131,9 +135,9 @@
       <div onclick="showSection('resultado')" class="menu-item" id="menu-resultado">📊 Resultado</div>
       <div onclick="showSection('local')" class="menu-item" id="menu-local">📍 Local de Prova</div>
       <div onclick="showSection('cartao')" class="menu-item" id="menu-cartao">🪪 Cartão de Confirmação</div>
-      <div class="menu-item">💰 Pagamentos/Isenção</div>
     </div>
 
+    <!-- Conteúdo -->
     <div class="content">
       <!-- Tela Inicial -->
       <div id="tela-inicial">
@@ -153,16 +157,13 @@
       <!-- Dashboard -->
       <div id="dashboard" style="display: none;">
         
-        <!-- Inscrição -->
         <div id="section-inscricao">
           <h1>Inscrição - Nanda</h1>
-          <!-- ... (mesmo conteúdo de antes) ... -->
           <div class="message gray">
             <strong>Sua Inscrição foi recebida com sucesso!</strong><br><br>
             Você pode editar seus dados até o dia <strong>05/06/2026</strong>.<br><br>
             <button onclick="alert('Editor aberto')">EDITAR INSCRIÇÃO ✏️</button>
           </div>
-
           <div class="message yellow">
             <strong>Verifiquei que você não fez Pedido de Isenção neste ano.</strong><br><br>
             Será necessário que você pague uma taxa de <strong>R$ 85,00</strong>.<br><br>
@@ -171,7 +172,6 @@
           </div>
         </div>
 
-        <!-- Resultado -->
         <div id="section-resultado" style="display: none;">
           <h1>Resultado</h1>
           <div class="message gray">
@@ -180,7 +180,6 @@
           </div>
         </div>
 
-        <!-- Local de Prova -->
         <div id="section-local" style="display: none;">
           <h1>Local de Prova</h1>
           <div class="message gray">
@@ -192,27 +191,23 @@
           </div>
         </div>
 
-        <!-- Cartão de Confirmação -->
         <div id="section-cartao" style="display: none;">
-          <h1>Cartão de Confirmação de Inscrição</h1>
+          <h1>Cartão de Confirmação</h1>
           <div class="cartao-confirmacao">
             <h2 style="text-align:center; color:#003087;">ENEM 2026</h2>
-            <p><strong>Nome:</strong> <span id="cartao-nome">Gustavo Esteves De Andrade</span></p>
-            <p><strong>CPF:</strong> <span id="cartao-cpf">528.492.348-00</span></p>
+            <p><strong>Nome:</strong> <span id="cartao-nome">Visitante</span></p>
+            <p><strong>CPF:</strong> <span id="cartao-cpf"></span></p>
             <p><strong>Nº de Inscrição:</strong> 2026BR123456789</p>
             <p><strong>Data da Prova:</strong> 12 e 13/11/2026</p>
             <p><strong>Horário:</strong> 13h00</p>
-            <p><strong>Local:</strong> Escola Estadual Professor João da Silva<br>
-               Rua das Flores, 123 - Centro - São Paulo/SP</p>
-            <p><strong>Sala:</strong> Sala 12</p>
-            
+            <p><strong>Local:</strong> Escola Estadual Professor João da Silva<br>Rua das Flores, 123 - Centro - São Paulo/SP</p>
             <div style="text-align:center; margin-top:30px;">
-              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Cartão de Confirmação</button>
+              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Cartão</button>
             </div>
           </div>
         </div>
 
-        <div style="text-align:center; margin-top: 30px; font-size: 1.2em;">
+        <div style="text-align:center; margin-top: 40px; font-size: 1.2em;">
           <strong id="cpf-perfil"></strong>
         </div>
       </div>
@@ -220,7 +215,6 @@
   </div>
 
   <script>
-    // Contador regressivo
     function startCountdown() {
       const endDate = new Date("2026-06-05T23:59:59").getTime();
       setInterval(() => {
