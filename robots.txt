@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Bloqueia pastas desnecessárias (opcional)
+Disallow: /private/
+Disallow: /admin/
+
+# Aponta para o seu sitemap
+Sitemap: https://enem2026-snowy.vercel.app/sitemap.xml
